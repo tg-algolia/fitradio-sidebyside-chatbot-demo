@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(git init:*)",
-      "Bash(cp:*)"
+      "Bash(cp:*)",
+      "Read(//var/folders/57/0sr46bk51db3vllsqmhty_k00000gp/T/TemporaryItems/NSIRD_screencaptureui_8lsLgb/**)"
     ],
     "deny": [],
     "ask": []
