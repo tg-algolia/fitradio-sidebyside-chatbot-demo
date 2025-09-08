@@ -11,7 +11,10 @@ exports.handler = async (event, context) => {
     INDEX2_NAME: process.env.INDEX2_NAME || 'your-index-2-name',
     INDEX2_APP_ID: process.env.INDEX2_APP_ID || 'YOUR_APP_ID_2', 
     INDEX2_API_KEY: process.env.INDEX2_API_KEY || 'your-search-only-api-key-2',
-    INDEX2_TITLE: process.env.INDEX2_TITLE || 'NeuralSearch'
+    INDEX2_TITLE: process.env.INDEX2_TITLE || 'NeuralSearch',
+
+    // OpenAI Configuration for Chatbot
+    OPENAI_API_KEY: process.env.OPENAI_API_KEY || ''
   };
 
   return {
