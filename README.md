@@ -127,11 +127,52 @@ https://res.cloudinary.com/rivly/f_auto,q_auto/{images[0].source}
 - **Fallback Configuration**: Local config file for development (gitignored)
 - **CORS Headers**: Proper cross-origin resource sharing configuration
 
+## Standalone Chatbot
+
+The AI chatbot functionality has been extracted into a separate file for independent deployment:
+
+### `chatbot.js`
+A standalone JavaScript file containing the complete chatbot implementation that can be deployed independently or integrated into other applications.
+
+#### Usage:
+```javascript
+// Include the chatbot.js file
+<script src="chatbot.js"></script>
+
+// Initialize with your configuration
+<script>
+initializeChatbot({
+    INDEX2_APP_ID: 'YOUR_APP_ID',
+    INDEX2_API_KEY: 'your-search-only-api-key', 
+    INDEX2_NAME: 'your-index-name',
+    OPENAI_API_KEY: 'your-openai-api-key'
+});
+</script>
+```
+
+#### Features:
+- Complete AI chatbot functionality extracted from the main application
+- Context management with conversation history
+- Real-time search integration with Algolia
+- OpenAI integration for intelligent mix recommendations
+- Responsive floating chat interface
+- Easy integration into any existing website
+- No external dependencies beyond Algolia and OpenAI APIs
+
+#### Configuration Requirements:
+- **INDEX2_APP_ID**: Your Algolia application ID
+- **INDEX2_API_KEY**: Your Algolia search-only API key
+- **INDEX2_NAME**: Your Algolia index name
+- **OPENAI_API_KEY**: Your OpenAI API key for AI responses
+
+Note: Developers can adjust the configuration object passed to `initializeChatbot()` according to their specific requirements.
+
 ## File Structure
 
 ```
 algolia-sidebyside-demo/
 ├── index.html                 # Main application
+├── chatbot.js                 # Standalone chatbot implementation
 ├── config.example.js          # Environment variables template
 ├── config.js                  # Local development config (gitignored)
 ├── netlify/
